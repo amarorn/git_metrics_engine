@@ -1,0 +1,21 @@
+name: Best practices guard
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [develop,main]
+
+jobs:
+  check-tests:
+    name: Require tests with code changes
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run best-practices check
+        run: python ci/scripts/check_best_practices.py
+

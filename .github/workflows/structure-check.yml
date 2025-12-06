@@ -1,0 +1,28 @@
+name: Structure Guard
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [develop,main]
+
+jobs:
+  validate-medalhao:
+    name: Validate structure & summarize PR
+    runs-on: ubuntu-latest
+    env:
+      CLICKUP_API_TOKEN: ${{ secrets.CLICKUP_API_TOKEN }}
+
+    steps:
+      - name: Check out code with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Cache Python toolchain (reuse if available)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: structure-check-pip-cache
+
+      - name: Run structure check
+        run: python ci/scripts/structure_check.py
